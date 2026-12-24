@@ -302,12 +302,12 @@ export default function Dashboard() {
   return (
     <main className="shell">
       <header className="topbar">
-        <a className="brand" href="#playground" aria-label="AI and MetaWeb Tech Home">
-          <span className="brand-mark">MW</span>
-          <span>AI &amp; MetaWeb Tech</span>
+        <a className="brand" href="#playground" aria-label="ContextForge home">
+          <span className="brand-mark">CF</span>
+          <span>ContextForge</span>
         </a>
         <div className="topbar-right">
-          <span className="eyebrow">TENANT: {tenantId.toUpperCase()}</span>
+          <span className="eyebrow">Tenant: {tenantId}</span>
           <div className="status">
             <span className={`dot ${apiConnected === false ? "offline" : ""}`} />
             {apiConnected ? `ONLINE ${apiVersion ? `· v${apiVersion}` : ""}` : "OFFLINE"}
@@ -319,7 +319,7 @@ export default function Dashboard() {
             aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
           >
             <span>{theme === "light" ? "☾" : "☀"}</span>
-            {theme === "light" ? "DARK" : "LIGHT"}
+            {theme === "light" ? "Dark" : "Light"}
           </button>
         </div>
       </header>
@@ -339,18 +339,18 @@ export default function Dashboard() {
 
       <section className="intro-rail" aria-labelledby="page-title">
         <div className="intro-copy">
-          <span className="eyebrow">AI &amp; METAWEB TECH ENGINE / RECONSTRUCTIVE RUNTIME</span>
+          <span className="eyebrow">ContextForge / Reconstructive runtime</span>
           <h1 id="page-title">
-            Make agent memory <em>accountable.</em>
+            Make agent memory <em>accountable</em>
           </h1>
           <p>
-            Retrieve historical experiences, critique against current environment rules, and reconstruct guidance
-            with MetaWeb-optimised AI providers.
+            Retrieve past experience, critique it against the current environment, and reconstruct
+            guidance across pluggable model providers.
           </p>
         </div>
         <div className="intro-stamp">
-          <span>METAWEB ENGINE</span>
-          <strong>{agentId.toUpperCase()}</strong>
+          <span>Agent</span>
+          <strong>{agentId}</strong>
           <small>
             Provider: {provider}
             <br />
@@ -360,13 +360,13 @@ export default function Dashboard() {
       </section>
 
       <div className="proof-strip" aria-label="ContextForge core principles">
-        <span>ACCOUNTABLE</span>
+        <span>Accountable</span>
         <span>·</span>
-        <span>STATE-AWARE</span>
+        <span>State-aware</span>
         <span>·</span>
-        <span>POLICY-BOUND</span>
+        <span>Policy-bound</span>
         <span>·</span>
-        <span>REPLAYABLE</span>
+        <span>Replayable</span>
       </div>
 
       {error && (
@@ -379,10 +379,10 @@ export default function Dashboard() {
         <form className="panel playground" onSubmit={runEpisode}>
           <div className="panel-heading">
             <div>
-              <span className="kicker">RUN CONSOLE / PLAYGROUND</span>
+              <span className="kicker">Run console</span>
               <h2>Execute Monitored Episode</h2>
             </div>
-            <span className={`badge ${provider === "openai" ? "success" : ""}`}>{provider.toUpperCase()}</span>
+            <span className={`badge ${provider === "openai" ? "success" : ""}`}>{provider}</span>
           </div>
 
           <div className="form-row">
@@ -467,7 +467,7 @@ export default function Dashboard() {
         <div className="panel trace-summary">
           <div className="panel-heading">
             <div>
-              <span className="kicker">DECISION RECEIPT</span>
+              <span className="kicker">Decision receipt</span>
               <h2>{trace ? "Latest Episode Execution" : "No Run Executed Yet"}</h2>
             </div>
             {trace && (
@@ -506,7 +506,7 @@ export default function Dashboard() {
       <section id="trace" className="panel timeline-panel">
         <div className="panel-heading">
           <div>
-            <span className="kicker">RECONSTRUCTION TRACE PIPELINE</span>
+            <span className="kicker">Reconstruction trace</span>
             <h2>Evidence → Critique → Reconstructed Guidance → Action</h2>
           </div>
           {trace && <span className="mono">{trace.retrieval_query}</span>}
@@ -539,7 +539,7 @@ export default function Dashboard() {
 
         {trace?.guidance && (
           <div className="guidance">
-            <span className="kicker">RECONSTRUCTED GUIDANCE (METAWEB ENGINE EVALUATED)</span>
+            <span className="kicker">Reconstructed guidance</span>
             <p>{trace.guidance.current_task_guidance}</p>
             <small>Forbidden assumptions: {trace.guidance.forbidden_assumptions.join("; ") || "none"}</small>
           </div>
@@ -612,7 +612,7 @@ export default function Dashboard() {
       <section id="memory-explorer" className="panel explorer-panel">
         <div className="panel-heading">
           <div>
-            <span className="kicker">EVIDENCE VAULT</span>
+            <span className="kicker">Evidence vault</span>
             <h2>Memory Bank Explorer</h2>
           </div>
           <button className="secondary-button" onClick={previewPrune}>
@@ -699,7 +699,7 @@ export default function Dashboard() {
         <div className="panel">
           <div className="panel-heading">
             <div>
-              <span className="kicker">EVALUATION BENCHMARK</span>
+              <span className="kicker">Evaluation benchmark</span>
               <h2>Context-Switch Performance</h2>
             </div>
             <button className="secondary-button" onClick={() => loadEvaluation(7)} disabled={evalBusy}>
@@ -756,10 +756,10 @@ export default function Dashboard() {
         <div id="settings" className="panel">
           <div className="panel-heading">
             <div>
-              <span className="kicker">GUARDRAILS & CONFIG</span>
+              <span className="kicker">Guardrails & config</span>
               <h2>Retrieval Policy Weights</h2>
             </div>
-            <span className="badge">LIVE ENGINE</span>
+            <span className="badge">Live</span>
           </div>
 
           <label>

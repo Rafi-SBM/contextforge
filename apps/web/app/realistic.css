@@ -1,15 +1,4 @@
-/* AI and MetaWeb Tech Ltd UI Extensions */
-
-.brand-mark {
-  background: var(--gradient-metaweb);
-  box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
-}
-
-.badge.metaweb {
-  background: rgba(0, 242, 254, 0.12);
-  color: var(--cyan);
-  border-color: rgba(0, 242, 254, 0.35);
-}
+/* ContextForge UI extensions */
 
 .badge.deterministic {
   background: var(--surface-2);

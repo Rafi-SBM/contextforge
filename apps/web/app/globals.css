@@ -62,13 +62,20 @@ button, input, select, textarea { font: inherit; }
   padding: 0 32px 64px;
 }
 
-/* Topbar */
+/* Floating pill header */
 .topbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
-  padding: 16px 0;
+  gap: 16px;
+  position: sticky;
+  top: 14px;
+  z-index: 40;
+  margin: 16px 0 4px;
+  padding: 9px 10px 9px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 }
 
 .brand {
@@ -78,7 +85,11 @@ button, input, select, textarea { font: inherit; }
   font-weight: 600;
   font-size: 15px;
   letter-spacing: -0.01em;
+  flex: none;
 }
+
+.brand-name { white-space: nowrap; }
+.brand-accent { color: var(--accent); }
 
 .brand-mark {
   display: grid;
@@ -95,7 +106,8 @@ button, input, select, textarea { font: inherit; }
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  flex: none;
 }
 
 .eyebrow, .kicker {
@@ -155,13 +167,13 @@ button, input, select, textarea { font: inherit; }
   border-color: var(--line-strong);
 }
 
-/* Nav */
+/* Nav (centered inside the header pill) */
 .nav {
   display: flex;
-  gap: 4px;
+  flex: 1;
+  justify-content: center;
+  gap: 2px;
   align-items: center;
-  border-bottom: 1px solid var(--line);
-  padding: 10px 0;
   color: var(--muted);
   font: 500 13px 'Inter', sans-serif;
 }
@@ -568,7 +580,8 @@ td { padding: 14px 10px; border-bottom: 1px solid var(--line); font-variant-nume
 
 @media (max-width: 900px) {
   .shell { padding: 0 16px 40px; }
-  .topbar { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .topbar { flex-wrap: wrap; position: static; top: auto; }
+  .nav { order: 3; flex: 1 0 100%; justify-content: flex-start; overflow-x: auto; }
   .intro-rail { grid-template-columns: 1fr; }
   .hero-grid, .lower-grid { grid-template-columns: 1fr; }
   .timeline { grid-template-columns: repeat(2, 1fr); gap: 12px; }

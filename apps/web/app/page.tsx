@@ -304,11 +304,24 @@ export default function Dashboard() {
       <header className="topbar">
         <a className="brand" href="#playground" aria-label="ContextForge home">
           <span className="brand-mark">CF</span>
-          <span>ContextForge</span>
+          <span className="brand-name">Context<span className="brand-accent">Forge</span></span>
         </a>
+
+        <nav className="nav" aria-label="Dashboard sections">
+          {sections.map(([id, label]) => (
+            <a
+              className={activeSection === id ? "active" : ""}
+              href={`#${id}`}
+              key={id}
+              onClick={() => setActiveSection(id)}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+
         <div className="topbar-right">
-          <span className="eyebrow">Tenant: {tenantId}</span>
-          <div className="status">
+          <div className="status" title={`Tenant: ${tenantId}`}>
             <span className={`dot ${apiConnected === false ? "offline" : ""}`} />
             {apiConnected ? `ONLINE ${apiVersion ? `· v${apiVersion}` : ""}` : "OFFLINE"}
           </div>
@@ -318,24 +331,11 @@ export default function Dashboard() {
             onClick={() => setTheme(theme === "light" ? "dark" : "light")}
             aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
           >
-            <span>{theme === "light" ? "☾" : "☀"}</span>
+            <span aria-hidden="true">{theme === "light" ? "☾" : "☀"}</span>
             {theme === "light" ? "Dark" : "Light"}
           </button>
         </div>
       </header>
-
-      <nav className="nav" aria-label="Dashboard sections">
-        {sections.map(([id, label]) => (
-          <a
-            className={activeSection === id ? "active" : ""}
-            href={`#${id}`}
-            key={id}
-            onClick={() => setActiveSection(id)}
-          >
-            {label}
-          </a>
-        ))}
-      </nav>
 
       <section className="intro-rail" aria-labelledby="page-title">
         <div className="intro-copy">

@@ -5,6 +5,7 @@ test("runs an episode and exposes the reconstruction timeline", async ({ page })
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /Make agent memory accountable/ })).toBeVisible();
   await expect(page.getByText("reconstruction", { exact: true })).toBeVisible();
+  await expect(page.getByText(/ONLINE/)).toBeVisible();
   await page.getByRole("button", { name: /Start Monitored Run/ }).click();
   await expect(page.getByRole("heading", { name: "Latest Episode Execution" })).toBeVisible({ timeout: 15000 });
   await expect(page.locator(".trace-summary .badge")).toBeVisible();
@@ -42,6 +43,7 @@ test("section navigation follows the visible dashboard area", async ({ page }) =
 
 test("memory controls and safety settings respond without errors", async ({ page }) => {
   await page.goto("/");
+  await expect(page.getByText(/ONLINE/)).toBeVisible();
   await page.getByRole("button", { name: "Preview Pruning" }).click();
   await expect(page.getByText(/candidate.*below utility threshold/)).toBeVisible();
   await page.getByLabel("Search memories").fill("store package");

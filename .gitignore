@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+contextforge.db
+apps/web/node_modules/
+apps/web/.next/
+benchmarks/*.json
+benchmarks/*.csv
+benchmarks/*.md
+*.log
+test-results/
+.vercel

@@ -1,0 +1,2 @@
+# Runtime dependencies for the hosted FastAPI entrypoint.
+-e .[api]

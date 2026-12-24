@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+title: ContextForge
+message: Cite ContextForge when using its reconstructive-memory platform.
+type: software
+authors:
+  - name: ContextForge Contributors
+version: 0.1.0
+license: Apache-2.0
+repository-code: https://github.com/example/contextforge
+references:
+  - authors:
+      - name: KnowledgeXLab
+    title: "MemHarness: Memory Is Reconstructed, Not Replayed"
+    year: 2026
+    url: https://arxiv.org/abs/2607.28272

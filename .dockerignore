@@ -1,0 +1,14 @@
+.venv
+**/__pycache__
+**/*.pyc
+.git
+references
+apps/web
+artifacts
+benchmarks
+contextforge.db
+.mypy_cache
+.pytest_cache
+.ruff_cache
+node_modules
+.next

@@ -1,0 +1,3 @@
+# Observability
+
+The API adds an `x-request-id` response header, emits simple Prometheus-compatible counters at `/metrics`, and records request latency. Episode traces include run IDs, ordered lifecycle events, retrieved score breakdowns, critiques, guidance, actions, outcomes, and memory updates. JSON logging is configured for the ContextForge logger. Set `OTEL_EXPORTER_OTLP_ENDPOINT` to enable the optional OTLP HTTP exporter; `OTEL_SERVICE_NAME` controls the resource name. Set `RATE_LIMIT_PER_MINUTE` to a positive value for a Redis-backed shared minute bucket when `REDIS_URL` is configured, with a process-local fallback otherwise.

@@ -100,14 +100,21 @@ async def validation_error_handler(request: Request, exc: RequestValidationError
         status_code=422,
         content={"detail": json.dumps(exc.errors(), default=str), "request_id": getattr(request.state, "request_id", request.headers.get("x-request-id"))},
     )
+cors_origins = [origin.strip() for origin in os.getenv("CONTEXTFORGE_CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",") if origin.strip()]
+allowed_hosts = [host.strip() for host in os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1,testserver").split(",") if host.strip()]
+# Trust the platform-assigned host automatically when deployed on Vercel so the
+# TrustedHost/CORS guards do not reject the serverless deployment out of the box.
+_vercel_url = os.getenv("VERCEL_URL")
+if _vercel_url:
+    allowed_hosts.append(_vercel_url)
+    cors_origins.append(f"https://{_vercel_url}")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[origin.strip() for origin in os.getenv("CONTEXTFORGE_CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",") if origin.strip()],
+    allow_origins=cors_origins,
     allow_credentials=False,
     allow_methods=["GET", "POST", "PATCH", "DELETE"],
     allow_headers=["*"],
 )
-allowed_hosts = [host.strip() for host in os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1,testserver").split(",") if host.strip()]
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=allowed_hosts)
 
 

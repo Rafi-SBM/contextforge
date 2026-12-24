@@ -41,7 +41,7 @@ class OIDCAuthenticator:
             raise AuthenticationError("OIDC bearer token required")
         token = authorization[7:].strip()
         try:
-            import jwt  # type: ignore[import-not-found]
+            import jwt
             from jwt import PyJWKClient, PyJWTError
         except ImportError as exc:
             raise AuthenticationError("PyJWT is required for OIDC authentication") from exc
